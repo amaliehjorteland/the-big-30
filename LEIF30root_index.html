@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f2">
+    <meta name="description" content="Leifs big 30 — The Birthday Edit.">
+    <title>Leifs big 30 — The Birthday Edit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f8f6f2;
+        --celebration-paper: #f4ebdd;
+        --ink: #252525;
+        --muted: #817d75;
+        --gold: #b8a88a;
+        --sage: #a8b5a2;
+        --sea: #9fb8c0;
+        --terracotta: #c99d87;
+        --olive: #b6b49a;
+        --taupe: #a69b91;
+        --line: #e4ded3;
+        --white: #fcfbf9;
+        --sans: "DM Sans", sans-serif;
+        --serif: "Cormorant Garamond", Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100vh;
+        isolation: isolate;
+        background: var(--paper);
+        transition: background-color 1.8s ease;
+      }
+
+      .page-shell.is-complete {
+        background: var(--celebration-paper);
+      }
+
+      .page-shell[data-initializing] {
+        transition: none;
+      }
+
+      .illustration-layer {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .celebration-layer {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .sparkle {
+        position: absolute;
+        display: block;
+        width: var(--size);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--tone, var(--gold));
+        opacity: 0;
+        animation: sparkle-drift 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) var(--delay) both;
+      }
+
+      .sparkle-star {
+        border-radius: 0;
+        clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%);
+      }
+
+      .motif {
+        position: absolute;
+        top: var(--y);
+        left: var(--x);
+        width: var(--size);
+        height: auto;
+        overflow: visible;
+        fill: none;
+        stroke: var(--tone);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.4;
+        opacity: 0.78;
+      }
+
+      .motif .wash {
+        fill: var(--wash, var(--tone));
+        fill-opacity: 0.34;
+      }
+
+      .motif-golf-ball { --x: 84%; --y: 0%; --size: 92px; --tone: var(--gold); --wash: var(--sage); }
+      .motif-golf-club { --x: 2%; --y: 11%; --size: 76px; --tone: var(--taupe); --wash: var(--gold); }
+      .motif-snowboard { --x: 87%; --y: 19%; --size: 108px; --tone: var(--sea); --wash: var(--sage); }
+      .motif-mountain { --x: 1%; --y: 28%; --size: 116px; --tone: var(--sage); --wash: var(--olive); }
+      .motif-backpack { --x: 88%; --y: 36%; --size: 86px; --tone: var(--terracotta); --wash: var(--gold); }
+      .motif-tent { --x: 2%; --y: 44%; --size: 112px; --tone: var(--olive); --wash: var(--sage); }
+      .motif-boat { --x: 83%; --y: 51%; --size: 137px; --tone: var(--sea); --wash: var(--terracotta); }
+      .motif-lighthouse { --x: 2%; --y: 58%; --size: 84px; --tone: var(--terracotta); --wash: var(--gold); }
+      .motif-shrimp { --x: 87%; --y: 65%; --size: 103px; --tone: var(--terracotta); --wash: #e5c4b5; }
+      .motif-skis { --x: 2%; --y: 72%; --size: 94px; --tone: var(--sea); --wash: var(--olive); }
+      .motif-anchor { --x: 87%; --y: 79%; --size: 78px; --tone: var(--gold); --wash: var(--sea); }
+      .motif-waves { --x: 3%; --y: 84%; --size: 106px; --tone: var(--sea); --wash: var(--sage); }
+      .motif-golf-flag { --x: 85%; --y: 92%; --size: 77px; --tone: var(--olive); --wash: var(--gold); }
+      .motif-snekke { --x: 6%; --y: 89%; --size: 116px; --tone: var(--terracotta); --wash: var(--sea); }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(100% - 48px, 1080px);
+        margin: 0 auto;
+        padding: 80px 0 42px;
+      }
+
+      .masthead,
+      .cards,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      .masthead {
+        margin-bottom: 51px;
+        text-align: center;
+        animation: arrive 700ms ease both;
+      }
+
+      .completion-message {
+        margin: 11px 0 0;
+        color: #9c8c74;
+        font-family: var(--serif);
+        font-size: 1.2rem;
+        font-style: italic;
+        line-height: 1.2;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 500ms ease, transform 500ms ease;
+      }
+
+      .completion-message[hidden] {
+        display: none;
+      }
+
+      .completion-message.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .page-shell[data-initializing] .completion-message {
+        transition: none;
+      }
+
+      .progress-indicator {
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 0.64rem;
+        font-weight: 500;
+        letter-spacing: 0.11em;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(4rem, 9vw, 7.25rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 0.9;
+      }
+
+      .eyebrow {
+        margin: 19px 0 28px;
+        color: var(--muted);
+        font-size: 0.65rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+      }
+
+      .rule {
+        width: 54px;
+        height: 1px;
+        margin: 0 auto;
+        background: var(--gold);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        min-height: 196px;
+        flex-direction: column;
+        padding: 23px 24px 19px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: rgb(252 251 249 / 44%);
+        transition: border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+        animation: arrive 550ms ease both;
+      }
+
+      .card:hover,
+      .card:focus-within {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+        background: var(--white);
+      }
+
+      .card.is-complete-category {
+        border-color: #b9c6b4;
+        background: rgb(168 181 162 / 18%);
+      }
+
+      .card.is-complete-category:hover,
+      .card.is-complete-category:focus-within {
+        border-color: #aab9a4;
+        background: rgb(168 181 162 / 25%);
+      }
+
+      .card:nth-child(2) { animation-delay: 35ms; }
+      .card:nth-child(3) { animation-delay: 70ms; }
+      .card:nth-child(4) { animation-delay: 105ms; }
+      .card:nth-child(5) { animation-delay: 140ms; }
+      .card:nth-child(6) { animation-delay: 175ms; }
+      .card:nth-child(7) { animation-delay: 210ms; }
+      .card:nth-child(8) { animation-delay: 245ms; }
+      .card:nth-child(9) { animation-delay: 280ms; }
+
+      .card-trigger {
+        display: grid;
+        width: 100%;
+        min-height: 151px;
+        flex: 1;
+        grid-template-rows: 34px minmax(0, 1fr);
+        align-items: stretch;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .card-trigger:hover .category,
+      .card-trigger:focus-visible .category {
+        color: var(--ink);
+      }
+
+      .category {
+        width: 100%;
+        align-self: start;
+        color: #706b63;
+        font-size: 0.66rem;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        line-height: 1.55;
+        text-transform: uppercase;
+      }
+
+      .card-content {
+        display: grid;
+        width: 100%;
+        min-height: 0;
+        place-items: center;
+      }
+
+      .plus {
+        margin: 0;
+        color: var(--gold);
+        font-family: var(--serif);
+        font-size: 3.2rem;
+        font-weight: 400;
+        line-height: 0.95;
+        transition: transform 240ms ease, color 240ms ease;
+      }
+
+      .card:hover .plus {
+        transform: rotate(90deg);
+        color: #9d8967;
+      }
+
+      .answer {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        overflow-wrap: anywhere;
+        color: var(--ink);
+        font-family: var(--serif);
+        font-size: 1.45rem;
+        line-height: 1.2;
+        white-space: pre-wrap;
+      }
+
+      .saved-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px 15px;
+        margin-top: 9px;
+      }
+
+      .saved-link {
+        color: #81745f;
+        font-size: 0.72rem;
+        line-height: 1.5;
+        text-decoration: none;
+        text-underline-offset: 3px;
+        transition: color 200ms ease;
+      }
+
+      .saved-link:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      .link-only-label {
+        display: block;
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .editor {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 280ms ease, opacity 220ms ease, margin-top 280ms ease;
+      }
+
+      .card.is-open .editor {
+        grid-template-rows: 1fr;
+        margin-top: 17px;
+        opacity: 1;
+      }
+
+      .editor-inner {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .link-editor-list {
+        display: grid;
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .link-editor-row {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr auto;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .link-editor-row input {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        outline: none;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 0.78rem var(--sans);
+      }
+
+      .link-editor-row input:focus {
+        border-color: var(--gold);
+      }
+
+      .link-editor-row input[aria-invalid="true"] {
+        border-color: #a97868;
+      }
+
+      .remove-link-button {
+        padding: 7px 2px 7px 5px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: 400 0.65rem var(--sans);
+        cursor: pointer;
+      }
+
+      .remove-link-button:hover {
+        color: var(--ink);
+      }
+
+      .add-link-button {
+        margin-top: 10px;
+        padding: 3px 0;
+        border: 0;
+        background: transparent;
+        color: #81745f;
+        font: 500 0.66rem var(--sans);
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+
+      .add-link-button:hover {
+        color: var(--ink);
+      }
+
+      .form-message {
+        min-height: 1em;
+        margin: 7px 0 0;
+        color: #8a5e50;
+        font-size: 0.72rem;
+      }
+
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 82px;
+        resize: vertical;
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        outline: none;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 0.9rem/1.5 var(--sans);
+        transition: border-color 200ms ease;
+      }
+
+      textarea:focus {
+        border-color: var(--gold);
+      }
+
+      .editor-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 11px;
+      }
+
+      .save-button,
+      .delete-button {
+        padding: 9px 15px;
+        border: 1px solid var(--gold);
+        border-radius: 2px;
+        background: transparent;
+        color: var(--ink);
+        font: 500 0.63rem var(--sans);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+      }
+
+      .save-button:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--white);
+      }
+
+      .delete-button {
+        padding-right: 0;
+        border-color: transparent;
+        color: var(--muted);
+      }
+
+      .delete-button:hover {
+        color: var(--ink);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      .saved-link:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      footer {
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+        margin-top: 55px;
+        color: var(--muted);
+        font-size: 0.58rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-align: center;
+      }
+
+      .footer-quote {
+        color: #9c8c74;
+        font-family: var(--serif);
+        font-size: 1rem;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+      }
+
+      .footer-est {
+        display: block;
+      }
+
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes sparkle-drift {
+        0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.35) rotate(0); }
+        20% { opacity: 0.88; }
+        100% { opacity: 0; transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(0.25) rotate(55deg); }
+      }
+
+      @media (min-width: 701px) and (max-width: 1200px) {
+        .motif {
+          width: min(var(--size), 82px);
+          opacity: 0.72;
+        }
+      }
+
+      @media (max-width: 700px) {
+        main {
+          width: min(100% - 36px, 460px);
+          padding-top: 62px;
+        }
+
+        .masthead {
+          margin-bottom: 37px;
+        }
+
+        .motif {
+          width: min(var(--size), 57px);
+          opacity: 0.72;
+        }
+
+        .motif-golf-ball,
+        .motif-snowboard,
+        .motif-backpack,
+        .motif-boat,
+        .motif-shrimp,
+        .motif-anchor,
+        .motif-golf-flag {
+          left: 84%;
+        }
+
+        .motif-golf-ball {
+          width: 45px;
+        }
+
+        .motif-golf-club,
+        .motif-mountain,
+        .motif-tent,
+        .motif-lighthouse,
+        .motif-skis,
+        .motif-waves,
+        .motif-snekke {
+          left: 0;
+        }
+
+        h1 {
+          font-size: clamp(3.8rem, 16vw, 5.7rem);
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+
+        .card {
+          min-height: 169px;
+          padding: 20px 22px 17px;
+        }
+
+        .card-trigger {
+          min-height: 130px;
+        }
+
+        .link-editor-row {
+          grid-template-columns: 1fr 1.15fr auto;
+        }
+
+        footer {
+          margin-top: 42px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .celebration-layer {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell" data-initializing>
+      <div class="illustration-layer" aria-hidden="true">
+        <svg class="motif motif-golf-ball" viewBox="0 0 64 64">
+          <circle class="wash" cx="25" cy="19" r="10"></circle>
+          <circle cx="25" cy="19" r="10"></circle>
+          <path d="M22 17h.1m6 2h.1m-7 4h.1m4-8h.1M25 29v15m0 0-5 10m5-10 5 10"></path>
+          <path d="M45 8v34m0-34 12-3v13l-12-3"></path>
+        </svg>
+        <svg class="motif motif-golf-club" viewBox="0 0 64 64">
+          <path d="M14 8c7 15 16 29 30 42"></path>
+          <path d="m11 7 7-3 3 6-7 3z"></path>
+          <path class="wash" d="M40 47c5-3 10-2 14 2l-2 7c-5 2-10 0-14-4z"></path>
+          <path d="M40 47c5-3 10-2 14 2l-2 7c-5 2-10 0-14-4z"></path>
+          <path d="m44 50 5 4m-9-1 9 5"></path>
+        </svg>
+        <svg class="motif motif-snowboard" viewBox="0 0 64 64">
+          <path d="m4 31 17-18 11 13 9-10 19 21"></path>
+          <path class="wash" d="M9 43c13-6 26-6 39 0 4 2 7 2 10 0l-1 6c-4 2-8 2-12 0-12-5-23-5-35 0z"></path>
+          <path d="M9 43c13-6 26-6 39 0 4 2 7 2 10 0l-1 6c-4 2-8 2-12 0-12-5-23-5-35 0z"></path>
+          <path d="m19 40 7 2m15-1 7 2"></path>
+        </svg>
+        <svg class="motif motif-mountain" viewBox="0 0 80 64">
+          <path class="wash" d="m4 51 22-31 13 18 12-25 25 38z"></path>
+          <path d="m4 51 22-31 13 18 12-25 25 38M17 51l9-13 8 13m10 0 7-12 8 12"></path>
+          <path d="m20 28 6-8 5 8m15 9 5-8 5 8M8 57h64"></path>
+          <path d="M64 37v14m-6-8h12m-10-5 4-6 4 6"></path>
+        </svg>
+        <svg class="motif motif-backpack" viewBox="0 0 64 64">
+          <path class="wash" d="M19 22c0-8 5-13 13-13s13 5 13 13v28H19z"></path>
+          <path d="M19 22c0-8 5-13 13-13s13 5 13 13v28H19z"></path>
+          <path d="M24 20c0-5 3-8 8-8s8 3 8 8m-21 8h26v13H19zm4 13v9m18-9v9m-22-5h26"></path>
+          <path d="M14 25c-4 8-4 18 0 24m36-24c4 8 4 18 0 24"></path>
+          <path d="M28 31h8v7h-8z"></path>
+        </svg>
+        <svg class="motif motif-tent" viewBox="0 0 72 64">
+          <path class="wash" d="M7 52 34 14l31 38z"></path>
+          <path d="M7 52 34 14l31 38zM22 52l12-21 14 21m-14-21v21"></path>
+          <path d="M4 56h64M34 14l-3 5m3-5 4 5"></path>
+          <path d="M52 13c2-2 4-2 6 0m-3-4v8"></path>
+        </svg>
+        <svg class="motif motif-boat" viewBox="0 0 80 64">
+          <path class="wash" d="M8 39h64l-11 13H19z"></path>
+          <path d="M8 39h64l-11 13H19z"></path>
+          <path d="M25 24h27v15H25zm5 0v-7h17v7m-8-17v7"></path>
+          <path d="M5 57c6-3 12-3 18 0s12 3 18 0 12-3 18 0 10 3 15 0"></path>
+          <path d="M58 12v20m0-20 9 4h-9"></path>
+        </svg>
+        <svg class="motif motif-lighthouse" viewBox="0 0 64 72">
+          <path class="wash" d="m23 23 4 38h13l4-38z"></path>
+          <path d="m23 23 4 38h13l4-38zM21 23h25l-4-7H25z"></path>
+          <path d="M28 16V9h11v7m-6-7V4m-5 27h10m-9 12h8"></path>
+          <path d="m21 22-13-6m35 6 13-6M8 62h48M5 67c6-3 12-3 18 0s12 3 18 0 12-3 18 0"></path>
+          <path d="M32 34h4v6h-4z"></path>
+        </svg>
+        <svg class="motif motif-shrimp" viewBox="0 0 64 64">
+          <path class="wash" d="M12 37c4-12 16-19 28-15 8 3 12 11 8 18-4 8-15 11-25 7-5-2-9-5-11-10z"></path>
+          <path d="M12 37c4-12 16-19 28-15 8 3 12 11 8 18-4 8-15 11-25 7-5-2-9-5-11-10z"></path>
+          <path d="M12 37 5 31l2 10 5-4m31 8 9 5-2-10M19 28c5 8 13 14 23 16M27 23c3 9 9 16 17 20M36 22c1 8 5 14 11 19"></path>
+          <path d="M17 27c-4-5-6-9-5-13m7 12c-1-6 0-11 3-14"></path>
+          <circle cx="43" cy="28" r="1.4"></circle>
+          <path d="m20 47-4 7m12-4-1 7m11-8 2 6"></path>
+        </svg>
+        <svg class="motif motif-skis" viewBox="0 0 64 64">
+          <path class="wash" d="M14 10c4 16 12 32 28 45m8-46C45 26 36 40 17 55"></path>
+          <path d="M14 10c4 16 12 32 28 45m8-46C45 26 36 40 17 55"></path>
+          <path d="m11 12 7-2m30 2 7-2M13 55c2 2 4 2 6 0m27 0c2 2 4 2 6 0"></path>
+          <path d="M7 16 5 47m8-31-2 31m-7-20 9 1m-10 9 9 1"></path>
+        </svg>
+        <svg class="motif motif-anchor" viewBox="0 0 64 64">
+          <circle class="wash" cx="32" cy="12" r="6"></circle>
+          <circle cx="32" cy="12" r="6"></circle>
+          <path d="M32 18v35m-17-19c0 13 7 21 17 21s17-8 17-21M21 44l-6 11-9-8m37-3 6 11 9-8M23 28h18"></path>
+        </svg>
+        <svg class="motif motif-waves" viewBox="0 0 80 64">
+          <path class="wash" d="M5 41c8-8 15-8 23 0s15 8 23 0 15-8 24 0v16H5z"></path>
+          <path d="M5 41c8-8 15-8 23 0s15 8 23 0 15-8 24 0M5 51c8-8 15-8 23 0s15 8 23 0 15-8 24 0"></path>
+          <path d="M21 25c6-7 13-7 19 0m4-8c5-5 10-5 15 0"></path>
+          <path d="M28 18c2 3 4 5 7 7m11-8c2 2 4 4 7 5"></path>
+        </svg>
+        <svg class="motif motif-golf-flag" viewBox="0 0 64 64">
+          <path class="wash" d="M15 9v13l20-4V5z"></path>
+          <path d="M15 9v39m0-39 20-4v13l-20 4M5 53c9-3 18-3 27 0"></path>
+          <circle cx="47" cy="43" r="8"></circle>
+          <path d="M45 41h.1m5 2h.1m-5 4h.1m-2-8h.1m8 3h.1"></path>
+        </svg>
+        <svg class="motif motif-snekke" viewBox="0 0 80 64">
+          <path class="wash" d="M8 41h64L61 53H21z"></path>
+          <path d="M8 41h64L61 53H21zM25 26h23v15H25zm5 0v-8h13v8"></path>
+          <path d="M35 10v8m-6 0h13M5 58c7-4 14-4 21 0s14 4 21 0 14-4 21 0"></path>
+          <path d="M16 35h9m25-3h8m-4 5h5"></path>
+        </svg>
+      </div>
+      <div class="celebration-layer" aria-hidden="true"></div>
+      <main>
+        <header class="masthead">
+          <h1>Leifs big 30</h1>
+          <p class="eyebrow">THE BIRTHDAY EDIT</p>
+          <p class="completion-message" id="completionMessage" hidden>All in this together. All set for 30.</p>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="progress-indicator" id="progressIndicator" aria-live="polite">0 av 9 fullført</p>
+        </header>
+
+      <section class="cards" aria-label="Bursdagsønsker">
+        <article class="card" data-id="lokale">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Lokale</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Lokale" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="mat">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Mat</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Mat" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="favorittkake">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Favorittkake</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Favorittkake" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="kakebord-1">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Must have på kakebordet</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Must have på kakebordet" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="kakebord-2">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Must have på kakebordet</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Must have på kakebordet" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="kleskode">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Kleskode</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Kleskode" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="velkomstdrink">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Velkomstdrink</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Velkomstdrink" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="tema">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Tema</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Tema" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-id="lek">
+          <button class="card-trigger" type="button" aria-expanded="false">
+            <span class="category">Lek som alle skal være med på</span>
+            <span class="card-content"><span class="plus" aria-hidden="true">+</span></span>
+          </button>
+          <div class="editor" aria-hidden="true">
+            <div class="editor-inner">
+              <textarea aria-label="Ønske for Lek som alle skal være med på" placeholder="Skriv inn ønsket ditt…" rows="3"></textarea>
+              <div class="editor-actions">
+                <button class="save-button" type="button">Lagre</button>
+                <button class="delete-button" type="button">Slett</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <span class="footer-quote">We're all in this together</span>
+        <span class="footer-est">EST. 1997 · THE BIG THREE-O</span>
+      </footer>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        const storageKey = "leifs-big-30-answers";
+        const cards = [...document.querySelectorAll(".card")];
+        const pageShell = document.querySelector(".page-shell");
+        const completionMessage = document.querySelector("#completionMessage");
+        const progressIndicator = document.querySelector("#progressIndicator");
+        const celebrationLayer = document.querySelector(".celebration-layer");
+        let answers = {};
+
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (saved) answers = JSON.parse(saved);
+          if (!answers || typeof answers !== "object" || Array.isArray(answers)) answers = {};
+        } catch (error) {
+          console.error("Kunne ikke lese lagrede bursdagssvar.", error);
+        }
+
+        function getEntry(id) {
+          const stored = answers[id];
+          if (typeof stored === "string") return { text: stored, links: [] };
+          if (!stored || typeof stored !== "object" || Array.isArray(stored)) {
+            return { text: "", links: [] };
+          }
+          return {
+            text: typeof stored.text === "string" ? stored.text : "",
+            links: Array.isArray(stored.links)
+              ? stored.links
+                  .filter((link) => link && typeof link === "object")
+                  .map((link) => ({
+                    label: typeof link.label === "string" ? link.label : "",
+                    url: validUrl(link.url)
+                  }))
+                  .filter((link) => link.url)
+              : []
+          };
+        }
+
+        function validUrl(value) {
+          if (typeof value !== "string" || !value.trim()) return "";
+          try {
+            const parsed = new URL(value.trim());
+            return ["http:", "https:"].includes(parsed.protocol) && parsed.hostname
+              ? parsed.href
+              : "";
+          } catch {
+            return "";
+          }
+        }
+
+        function persistAnswers() {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(answers));
+            return true;
+          } catch (error) {
+            console.error("Kunne ikke lagre bursdagssvar.", error);
+            return false;
+          }
+        }
+
+        function isCategoryComplete(id) {
+          const entry = getEntry(id);
+          return Boolean(entry.text.trim() || entry.links.length);
+        }
+
+        function launchCelebration(card) {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+          celebrationLayer.replaceChildren();
+          const shellRect = pageShell.getBoundingClientRect();
+          const cardRect = card.getBoundingClientRect();
+          const centerX = cardRect.left - shellRect.left + cardRect.width / 2;
+          const centerY = cardRect.top - shellRect.top + cardRect.height / 2;
+          const width = pageShell.clientWidth;
+          const height = pageShell.clientHeight;
+          const count = 24;
+
+          for (let index = 0; index < count; index += 1) {
+            const angle = (Math.PI * 2 * index) / count;
+            const radiusX = 70 + (index % 4) * 22;
+            const radiusY = 38 + (index % 3) * 18;
+            const sparkle = document.createElement("span");
+            sparkle.className = `sparkle${index % 4 === 0 ? " sparkle-star" : ""}`;
+            sparkle.style.left = `${Math.max(8, Math.min(width - 14, centerX + Math.cos(angle) * radiusX))}px`;
+            sparkle.style.top = `${Math.max(8, Math.min(height - 14, centerY + Math.sin(angle) * radiusY))}px`;
+            sparkle.style.setProperty("--size", `${6 + (index % 4) * 2}px`);
+            sparkle.style.setProperty("--delay", `${(index % 5) * 0.07}s`);
+            sparkle.style.setProperty("--drift-x", `${Math.cos(angle) * 30}px`);
+            sparkle.style.setProperty("--drift-y", `${Math.sin(angle) * 42 - 14}px`);
+            sparkle.style.setProperty("--tone", index % 3 === 0 ? "#b8a88a" : "#c5b58f");
+            sparkle.addEventListener("animationend", () => sparkle.remove(), { once: true });
+            celebrationLayer.append(sparkle);
+          }
+        }
+
+        function updateCompletion(celebratedCard = null) {
+          const completedCount = cards.reduce((count, card) => {
+            const completed = isCategoryComplete(card.dataset.id);
+            card.classList.toggle("is-complete-category", completed);
+            return count + Number(completed);
+          }, 0);
+          const isComplete = completedCount === cards.length;
+          const wasComplete = pageShell.classList.contains("is-complete");
+
+          progressIndicator.textContent = isComplete
+            ? `${completedCount} av ${cards.length} fullført ✦`
+            : `${completedCount} av ${cards.length} fullført`;
+          pageShell.classList.toggle("is-complete", isComplete);
+
+          if (isComplete) {
+            completionMessage.hidden = false;
+            if (!wasComplete && celebratedCard) {
+              completionMessage.classList.remove("is-visible");
+              requestAnimationFrame(() => {
+                if (pageShell.classList.contains("is-complete")) {
+                  completionMessage.classList.add("is-visible");
+                }
+              });
+            } else {
+              completionMessage.classList.add("is-visible");
+            }
+          } else {
+            completionMessage.hidden = true;
+            completionMessage.classList.remove("is-visible");
+          }
+
+          if (isComplete && !wasComplete && celebratedCard) {
+            launchCelebration(celebratedCard);
+          }
+        }
+
+        function renderCard(card) {
+          const entry = getEntry(card.dataset.id);
+          const content = card.querySelector(".card-content");
+          content.replaceChildren();
+          if (entry.text) {
+            const answer = document.createElement("span");
+            answer.className = "answer";
+            answer.textContent = entry.text;
+            content.append(answer);
+          } else if (entry.links.length) {
+            const label = document.createElement("span");
+            label.className = "link-only-label";
+            label.textContent = entry.links.length === 1 ? "Lenke" : "Lenker";
+            content.append(label);
+          } else {
+            const plus = document.createElement("span");
+            plus.className = "plus";
+            plus.setAttribute("aria-hidden", "true");
+            plus.textContent = "+";
+            content.append(plus);
+          }
+
+          const summary = card.querySelector(".saved-links");
+          summary.replaceChildren();
+          entry.links.forEach((link) => {
+            const anchor = document.createElement("a");
+            anchor.className = "saved-link";
+            anchor.href = link.url;
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+            anchor.textContent = `↗ ${link.label.trim() || "Åpne lenke"}`;
+            summary.append(anchor);
+          });
+        }
+
+        function createLinkRow(list, link = {}) {
+          const row = document.createElement("div");
+          row.className = "link-editor-row";
+
+          const labelInput = document.createElement("input");
+          labelInput.type = "text";
+          labelInput.className = "link-label-input";
+          labelInput.placeholder = "Lenkenavn (valgfritt)";
+          labelInput.setAttribute("aria-label", "Navn på lenken, valgfritt");
+          labelInput.value = link.label || "";
+
+          const urlInput = document.createElement("input");
+          urlInput.type = "url";
+          urlInput.className = "link-url-input";
+          urlInput.placeholder = "https://…";
+          urlInput.setAttribute("aria-label", "Nettadresse (HTTP eller HTTPS)");
+          urlInput.spellcheck = false;
+          urlInput.value = link.url || "";
+
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "remove-link-button";
+          removeButton.textContent = "Fjern";
+          removeButton.setAttribute("aria-label", "Fjern denne lenken");
+          removeButton.addEventListener("click", () => {
+            row.remove();
+            list.closest(".editor-inner").querySelector(".form-message").textContent = "";
+          });
+
+          [labelInput, urlInput].forEach((input) => {
+            input.addEventListener("input", () => {
+              input.removeAttribute("aria-invalid");
+              list.closest(".editor-inner").querySelector(".form-message").textContent = "";
+            });
+          });
+
+          row.append(labelInput, urlInput, removeButton);
+          list.append(row);
+          return row;
+        }
+
+        function closeCard(card) {
+          card.classList.remove("is-open");
+          card.querySelector(".card-trigger").setAttribute("aria-expanded", "false");
+          const editor = card.querySelector(".editor");
+          editor.setAttribute("aria-hidden", "true");
+          editor.inert = true;
+        }
+
+        cards.forEach((card) => {
+          const id = card.dataset.id;
+          const trigger = card.querySelector(".card-trigger");
+          const editor = card.querySelector(".editor");
+          const editorInner = editor.querySelector(".editor-inner");
+          const textarea = card.querySelector("textarea");
+          const linksSummary = document.createElement("div");
+          linksSummary.className = "saved-links";
+          linksSummary.setAttribute("aria-label", "Lenker");
+          trigger.after(linksSummary);
+
+          const linkList = document.createElement("div");
+          linkList.className = "link-editor-list";
+          linkList.setAttribute("aria-label", "Lenker som legges til");
+          const addLinkButton = document.createElement("button");
+          addLinkButton.type = "button";
+          addLinkButton.className = "add-link-button";
+          addLinkButton.textContent = "+ Legg til lenke";
+          const message = document.createElement("p");
+          message.className = "form-message";
+          message.setAttribute("aria-live", "polite");
+          editorInner.insertBefore(linkList, editorInner.querySelector(".editor-actions"));
+          editorInner.insertBefore(addLinkButton, editorInner.querySelector(".editor-actions"));
+          editorInner.insertBefore(message, editorInner.querySelector(".editor-actions"));
+
+          editor.inert = true;
+          renderCard(card);
+
+          addLinkButton.addEventListener("click", () => {
+            createLinkRow(linkList);
+          });
+
+          card.addEventListener("click", (event) => {
+            if (event.target.closest("a, .editor")) return;
+            const willOpen = !card.classList.contains("is-open");
+            cards.forEach(closeCard);
+            if (willOpen) {
+              card.classList.add("is-open");
+              trigger.setAttribute("aria-expanded", "true");
+              editor.setAttribute("aria-hidden", "false");
+              editor.inert = false;
+              const entry = getEntry(id);
+              textarea.value = entry.text;
+              linkList.replaceChildren();
+              entry.links.forEach((link) => createLinkRow(linkList, link));
+              message.textContent = "";
+              textarea.focus();
+            }
+          });
+
+          card.querySelector(".save-button").addEventListener("click", () => {
+            const text = textarea.value.trim();
+            const links = [];
+            let invalidLink = false;
+
+            linkList.querySelectorAll(".link-editor-row").forEach((row) => {
+              const labelInput = row.querySelector(".link-label-input");
+              const urlInput = row.querySelector(".link-url-input");
+              const label = labelInput.value.trim();
+              const url = validUrl(urlInput.value);
+              labelInput.removeAttribute("aria-invalid");
+              urlInput.removeAttribute("aria-invalid");
+
+              if (!label && !urlInput.value.trim()) return;
+              if (!url) {
+                urlInput.setAttribute("aria-invalid", "true");
+                invalidLink = true;
+                return;
+              }
+              links.push({ label, url });
+            });
+
+            if (invalidLink) {
+              message.textContent = "Legg inn en gyldig HTTP- eller HTTPS-lenke.";
+              return;
+            }
+
+            if (text || links.length) answers[id] = { text, links };
+            else delete answers[id];
+            if (!persistAnswers()) {
+              message.textContent = "Kunne ikke lagre. Kontroller nettleserens lagringsinnstillinger.";
+              return;
+            }
+            renderCard(card);
+            closeCard(card);
+            updateCompletion(card);
+          });
+
+          card.querySelector(".delete-button").addEventListener("click", () => {
+            delete answers[id];
+            if (!persistAnswers()) {
+              message.textContent = "Kunne ikke slette. Kontroller nettleserens lagringsinnstillinger.";
+              return;
+            }
+            textarea.value = "";
+            linkList.replaceChildren();
+            renderCard(card);
+            closeCard(card);
+            updateCompletion();
+          });
+        });
+
+        updateCompletion();
+        pageShell.removeAttribute("data-initializing");
+      })();
+    </script>
+  </body>
+</html>
