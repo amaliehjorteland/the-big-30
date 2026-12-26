@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a2e">
+<title>THE BIG 3-0 · Bursdagsplanleggeren</title>
+<style>
+  :root{
+    --forest:#1f3a2e; --forest-2:#2d5a48; --forest-3:#0f1d17;
+    --cream:#f6f1e7; --cream-2:#fffdf8; --sand:#dcc7a1; --navy:#14213d;
+    --coral:#ff6b4a; --ice:#7fd4ff; --gold:#e0b04a;
+    --ink:#1d2420; --muted:#5f6b63; --line:#e6dccb;
+    --radius:18px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color:var(--ink);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100vh;background:var(--cream);}
+  body:not(.planner) .planner-only{display:none!important}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.02}
+  h2{font-size:1.6rem;margin-bottom:.4rem}
+  h3{font-size:1.2rem}
+  a{color:var(--forest-2)}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .kicker{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest-2);font-weight:700}
+
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:20;background:var(--forest);color:var(--cream);box-shadow:0 6px 20px #0f1d1733}
+  .top-inner{max-width:1200px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  .brand{font-family:Georgia,serif;font-size:1.2rem;white-space:nowrap;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+  .brand span{color:var(--coral)}
+  nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+  nav::-webkit-scrollbar{display:none}
+  nav button{background:transparent;border:1px solid transparent;color:#cfe0d6;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:.92rem;transition:background .2s,color .2s}
+  nav button:hover{background:#ffffff14;color:#fff}
+  nav button[aria-current="page"]{background:var(--cream);color:var(--forest);font-weight:650}
+  .hdr-right{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .prog-mini{font-size:.82rem;color:#cfe0d6}
+  .mode{border:1px solid #ffffff40;background:transparent;color:var(--cream);padding:7px 12px;border-radius:999px;font-size:.85rem}
+  .mode:hover{background:#ffffff14}
+
+  /* ---------- layout ---------- */
+  main{max-width:1200px;margin:auto;padding:28px 20px 60px;animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  section{margin-bottom:34px}
+  .panel{background:var(--cream-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:22px}
+  .split{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cat-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .cat-head h1{font-size:clamp(1.9rem,4vw,2.6rem)}
+  .ci{width:52px;height:52px;border-radius:16px;background:var(--forest);display:grid;place-items:center;font-size:1.6rem;flex:none;box-shadow:0 6px 16px #1f3a2e33}
+  .ci.sm{width:38px;height:38px;font-size:1.1rem;border-radius:12px}
+  .sub{margin:26px 0 12px}
+
+  /* ---------- buttons ---------- */
+  .btn{border:1px solid var(--line);background:var(--cream-2);padding:10px 16px;border-radius:999px;font-weight:600;font-size:.93rem;transition:transform .12s,background .2s,box-shadow .2s}
+  .btn:hover{background:#fff;box-shadow:0 4px 12px #1f3a2e1a}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+  .btn.primary:hover{background:var(--forest-2)}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:6px 12px;font-size:.84rem}
+  .cta{border:0;background:linear-gradient(100deg,var(--coral),#ff8f5e);color:#fff;padding:15px 26px;border-radius:999px;font-size:1.08rem;font-weight:700;box-shadow:0 10px 26px #ff6b4a55;transition:transform .15s,box-shadow .2s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px #ff6b4a66}
+  .cta:active{transform:translateY(1px)}
+  .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.05rem;transition:transform .15s,background .2s}
+  .ic:hover{transform:scale(1.12)}
+  .ic.on{background:var(--coral);border-color:var(--coral);transform:scale(1.08)}
+  .ic.on.nei{background:var(--muted);border-color:var(--muted)}
+  .ic.on.kanskje{background:var(--gold);border-color:var(--gold)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;margin-bottom:34px}
+  .hero-art{border-radius:26px;overflow:hidden;box-shadow:0 22px 50px #14213d33;animation:float 7s ease-in-out infinite}
+  .hero-art svg{display:block;width:100%;height:auto}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .tagline{font-family:Georgia,serif;font-size:1.3rem;color:var(--forest-2);margin:10px 0 14px}
+  .intro{font-size:1.02rem;line-height:1.7;color:var(--ink);max-width:560px}
+  .cta-row{margin:24px 0 20px}
+  .progress .bar{height:10px;background:#e6dccb;border-radius:999px;overflow:hidden}
+  .progress .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--forest-2),var(--coral));border-radius:999px;transition:width .6s ease}
+  .progress small{display:block;margin-top:7px;color:var(--muted)}
+  .emo{display:inline-block;animation:wobble 2.4s ease-in-out infinite}
+  @keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+
+  /* ---------- tiles ---------- */
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+  .tile{text-align:left;border:1px solid var(--line);background:var(--cream-2);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+  .tile:hover{transform:translateY(-3px);box-shadow:0 14px 28px #1f3a2e1f}
+  .tile .ti{font-size:1.9rem}
+  .tile strong{font-family:Georgia,serif;font-weight:500;font-size:1.2rem}
+  .tile small{color:var(--muted)}
+  .tile.has-pick{border-color:var(--forest-2)}
+
+  /* ---------- greeting ---------- */
+  .greeting{background:linear-gradient(135deg,#fff7e8,#fdeee6);border:1px solid #f1d6c2;border-radius:var(--radius);padding:22px 24px;margin-bottom:34px}
+  .greeting p{margin:8px 0 0;font-family:Georgia,serif;font-size:1.12rem;line-height:1.6;white-space:pre-wrap}
+
+  /* ---------- chips / quick picks ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.92rem;cursor:pointer;transition:all .2s}
+  .chip input:checked + span{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+  .chip input:focus-visible + span{outline:2px solid var(--coral);outline-offset:2px}
+  .chip span:hover{transform:translateY(-1px)}
+  .grid-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;animation:fade .4s ease both}
+  .mini h4{font-size:1.05rem;margin:4px 0 2px}
+  .mini .rank{font-family:Georgia,serif;font-size:1.4rem;color:var(--coral);min-width:34px}
+  .mini > div{min-width:0}
+
+  /* ---------- awards ---------- */
+  .awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .award{background:linear-gradient(160deg,#fff,#f4efe2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px}
+  .award h4{font-size:1.1rem}
+  .award .win{font-family:Georgia,serif;font-size:1.15rem;margin:8px 0 0;color:var(--forest)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;background:var(--cream-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .toolbar label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted)}
+  .toolbar label.chk{flex-direction:row;align-items:center;gap:6px;font-size:.9rem;color:var(--ink);padding-bottom:6px}
+  .toolbar select,.toolbar input[type=number]{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;min-width:150px;color:var(--ink)}
+  .toolbar input[type=number]{min-width:110px;width:110px}
+  .toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 20px}
+  .notice{background:#fff6e6;border:1px solid #f0d9a8;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .card{background:var(--cream-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px #1f3a2e0d;transition:transform .25s,box-shadow .25s,opacity .3s;animation:rise .5s ease both}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 34px #1f3a2e1f}
+  .card.dim{opacity:.55}
+  .card.example{border-style:dashed}
+  .card.picked{border:2px solid var(--coral)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .media{height:150px;position:relative;overflow:hidden}
+  .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .card:hover .media img{transform:scale(1.04)}
+  .ph{width:100%;height:100%;display:grid;place-items:center;font-size:3rem;color:#fff8}
+  .ph-lokaler{background:linear-gradient(135deg,#3f7a60,#14302a)}
+  .ph-mat{background:linear-gradient(135deg,#e09a66,#7a4a2e)}
+  .ph-aktivitet{background:linear-gradient(135deg,#7fb6dd,#14213d)}
+  .ph-stemning{background:linear-gradient(135deg,#f0dfbe,#b89b6b)}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:.74rem;padding:4px 9px;border-radius:999px;background:var(--forest);color:var(--cream);white-space:nowrap}
+  .badge.gold{background:#f5e3b5;color:#5b4413}
+  .badge.ex{background:#e9e4da;color:#5f6b63;border:1px dashed #b8b2a4}
+  .card h3{font-size:1.25rem;line-height:1.2}
+  .desc{margin:0;color:var(--muted);line-height:1.5;font-size:.93rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+  .fact small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+  .fact b{font-weight:650;font-size:.95rem}
+  .dots{font-size:.78rem;color:var(--forest-2);letter-spacing:.08em}
+  .ratings{display:grid;gap:2px;font-size:.8rem;color:var(--muted)}
+  .ratings div{display:flex;justify-content:space-between}
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.84rem}
+  .pc ul{margin:4px 0 0;padding-left:18px}
+  .pc li{margin:2px 0}
+  .pc h5{margin:0;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .link{font-weight:650;text-decoration:none;font-size:.92rem;align-self:flex-start}
+  .link:hover{text-decoration:underline}
+  .card-foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+  .status-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .status-row .left{display:flex;gap:6px}
+  .pick{border:1px solid var(--forest);background:transparent;color:var(--forest);padding:8px 12px;border-radius:999px;font-weight:600;font-size:.86rem;transition:all .2s}
+  .pick:hover{background:var(--forest);color:var(--cream)}
+  .pick.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .cmp{font-size:.84rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+  .admin{display:flex;gap:8px}
+  .admin button{border:0;background:none;color:var(--forest-2);font-size:.84rem;text-decoration:underline;padding:0}
+  .admin button.danger{color:#a2412b}
+  .empty{grid-column:1/-1;text-align:center;border:1px dashed #cfc4ad;border-radius:var(--radius);padding:44px 20px;color:var(--muted);background:#fffdf8aa}
+  .empty .ei{font-size:2.4rem;display:block;margin-bottom:6px}
+  .empty h3{color:var(--ink);margin-bottom:6px}
+  .empty p{max-width:460px;margin:0 auto 16px;line-height:1.5}
+
+  /* ---------- plan ---------- */
+  .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+  .slot{background:var(--cream-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+  .slot.filled{border-color:var(--forest-2)}
+  .slot-top{display:flex;align-items:center;gap:10px}
+  .slot-actions{display:flex;gap:8px;margin-top:4px}
+  .budget label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);max-width:260px}
+  .budget input{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;color:var(--ink)}
+  .total{font-size:1.2rem;margin:12px 0 4px}
+  .total strong{font-family:Georgia,serif;font-size:1.5rem;color:var(--forest)}
+  textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;resize:vertical;color:var(--ink);line-height:1.5}
+  .greet{font-family:Georgia,serif;font-size:1.1rem;white-space:pre-wrap;line-height:1.6}
+
+  /* ---------- hero-ish cat intro ---------- */
+  .footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;color:var(--muted);font-size:.88rem}
+  .footer .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+  /* ---------- modals ---------- */
+  .modal-back{position:fixed;inset:0;background:#0f1d17aa;display:flex;align-items:center;justify-content:center;padding:16px;z-index:40;animation:fade .25s ease both;backdrop-filter:blur(2px)}
+  .modal{background:var(--cream-2);border-radius:22px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:24px;box-shadow:0 30px 80px #0f1d1766;animation:rise .35s ease both}
+  .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .x{border:0;background:none;font-size:1.6rem;color:var(--muted);padding:4px 8px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
+  .fgrid label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;color:var(--muted)}
+  .fgrid .full{grid-column:1/-1}
+  .fgrid input,.fgrid select,.fgrid textarea{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;color:var(--ink);width:100%}
+  .fgrid fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;grid-column:1/-1;display:grid;gap:10px}
+  .fgrid legend{padding:0 6px;color:var(--muted);font-size:.84rem}
+  .fgrid .tagchk{display:inline-flex;align-items:center;gap:6px;margin-right:12px;color:var(--ink);font-size:.9rem}
+  .mfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .table-wrap{overflow-x:auto}
+  .cmp-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem;min-width:520px}
+  .cmp-table th,.cmp-table td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+  .cmp-table thead th{border-top:0;font-family:Georgia,serif;font-weight:500;font-size:1rem}
+  .cmp-table tbody th{color:var(--muted);font-weight:600;width:150px;font-size:.84rem}
+  .cmp-table ul{margin:0;padding-left:16px}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--forest);color:var(--cream);padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s;z-index:60;box-shadow:0 10px 30px #0f1d1755}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+
+  /* ---------- confetti ---------- */
+  .confetti{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;z-index:70;pointer-events:none}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+
+  /* ---------- print ---------- */
+  #printArea{display:none}
+  @media print{
+    body *{visibility:hidden}
+    #printArea,#printArea *{visibility:visible}
+    #printArea{display:block;position:absolute;left:0;top:0;width:100%;padding:28px;color:#000;font-family:Georgia,serif}
+    #printArea table{width:100%;border-collapse:collapse;margin-top:14px}
+    #printArea th,#printArea td{border-bottom:1px solid #ccc;padding:8px;text-align:left;vertical-align:top}
+    #printArea th{width:200px}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .awards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr}
+    .grid-mini{grid-template-columns:1fr}
+    .slots{grid-template-columns:1fr}
+    .hdr-right .prog-mini{display:none}
+  }
+  @media (max-width:560px){
+    main{padding:20px 14px 50px}
+    .grid,.awards,.tiles{grid-template-columns:1fr}
+    .fgrid{grid-template-columns:1fr}
+    .top-inner{padding:10px 12px;gap:10px}
+    .mode{padding:6px 9px;font-size:.78rem}
+    .brand{font-size:1.02rem}
+    .toolbar label{width:100%}
+    .toolbar select,.toolbar input[type=number]{width:100%;min-width:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <button class="brand" data-nav="hjem">THE BIG <span>3-0</span> 🎉</button>
+    <nav id="nav" aria-label="Hovedmeny"></nav>
+    <div class="hdr-right">
+      <span class="prog-mini" id="prog"></span>
+      <button class="mode" id="modeBtn" data-act="mode" title="Bytt mellom bursdagsmodus og planleggermodus"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" aria-live="polite"></main>
+
+<footer class="footer">
+  <main style="padding:0;animation:none">
+    <p>Forslagene og valgene lagres i <em>denne</em> nettleseren på denne enheten. For å flytte til en annen enhet: eksporter en fil og importer den der.</p>
+    <div class="btns">
+      <button class="btn planner-only" data-act="export-full">⬇︎ Eksporter alt (sikkerhetskopi)</button>
+      <button class="btn" data-act="export-valg">⬇︎ Eksporter mine valg</button>
+      <button class="btn" data-act="import">⬆︎ Importer fil</button>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+    </div>
+  </main>
+</footer>
+
+<!-- editor -->
+<div class="modal-back" id="editor-back" hidden>
+  <form class="modal" id="editor" aria-labelledby="ed-title" novalidate>
+    <div class="mhead"><h2 id="ed-title">Nytt alternativ</h2><button type="button" class="x" data-act="close" aria-label="Lukk">×</button></div>
+    <p class="muted small">Fyll inn det du vet. Felt du lar stå tomme blir «Mangler» og gir ingen automatiske merkelapper. Når du redigerer et eksempel, forsvinner eksempel-merket.</p>
+    <div class="fgrid">
+      <label>Kategori<select name="cat" id="ed-cat"></select></label>
+      <label>Navn<input name="title" maxlength="120" required></label>
+      <label class="full">Kort beskrivelse<textarea name="desc" rows="2" maxlength="1000"></textarea></label>
+      <label class="full">Bilde (adresse, https://…)<input name="image" type="text" placeholder="https://…"></label>
+      <label class="full">Lenke til nettside<input name="link" type="text" placeholder="https://…"></label>
+      <label>Pris pr. person (kr)<input name="price" type="number" min="0" step="1"></label>
+      <label>Plass (antall personer)<input name="capacity" type="number" min="1" step="1"></label>
+      <label>Avstand hjemmefra (km)<input name="distance" type="number" min="0" step="0.1"></label>
+      <label>Tid du bruker på å ordne (min)<input name="effort" type="number" min="0" step="5"></label>
+      <label>Minneverdig (1–5)<input name="minne" type="number" min="1" max="5" step="1"></label>
+      <label>Avslappet (1–5)<input name="avsl" type="number" min="1" max="5" step="1"></label>
+      <label>Sosialt (1–5)<input name="sosialt" type="number" min="1" max="5" step="1"></label>
+      <label class="full">Fordeler (én per linje)<textarea name="pros" rows="3"></textarea></label>
+      <label class="full">Ulemper (én per linje)<textarea name="cons" rows="3"></textarea></label>
+      <label class="full">Hva er inkludert?<input name="inkl" maxlength="300"></label>
+      <label class="full">Praktiske kommentarer<textarea name="notat" rows="2" maxlength="1000"></textarea></label>
+      <fieldset>
+        <legend>Merkelapper</legend>
+        <div id="tagBox"></div>
+        <label>Egne merkelapper (kommaseparert)<input name="custom" maxlength="180" placeholder="F.eks. Lavterskel, Har parkering"></label>
+      </fieldset>
+    </div>
+    <div class="mfoot">
+      <button type="button" class="btn ghost" data-act="close">Avbryt</button>
+      <button type="submit" class="btn primary">Lagre</button>
+    </div>
+  </form>
+</div>
+
+<!-- generic dialog (surprise, compare) -->
+<div class="modal-back" id="dialog-back" hidden>
+  <div class="modal" id="dialog-box" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+<input type="hidden" id="dummy">
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================== konfigurasjon ===================== */
+const KEY = 'big30-planlegger-v2';
+const CATS = {
+  lokaler:  {label:'Lokaler',                 icon:'🏠', hint:'Der feiringen skjer: hytte, rom, restaurant eller noe helt annet.'},
+  mat:      {label:'Mat & drikke',            icon:'🍕', hint:'Middag, tapas, grill eller noe som bare må smakes.'},
+  aktivitet:{label:'Aktiviteter & innslag',   icon:'🎉', hint:'Golf, snowboard, quiz eller et lite innslag for gjengen.'},
+  stemning: {label:'Stemning & stil',         icon:'✨', hint:'Tema, musikk og små detaljer som gjør dagen spesiell.'}
+};
+const CAT_KEYS = Object.keys(CATS);
+const TAGS = ['⭐ Min favoritt','🥂 Mest eksklusivt','🎉 Best for stor fest','🏡 Mest avslappet','❤️ Mest personlig'];
+const PRIOS = [
+  {id:'billigst', label:'💰 Billigst mulig',    needs:'pris per person'},
+  {id:'styr',     label:'⏱️ Minst mulig styr',  needs:'tid du må bruke på å ordne'},
+  {id:'sosialt',  label:'🥂 Mest sosialt',      needs:'sosial score'},
+  {id:'avslappet',label:'🏡 Mest avslappet',    needs:'avslappet score'},
+  {id:'minne',    label:'🎉 Mest minneverdig',  needs:'minneverdig score'}
+];
+const NAV = [
+  {id:'hjem', label:'✦ Start'},
+  {id:'lokaler', label:'🏠 Lokaler'},
+  {id:'mat', label:'🍕 Mat & drikke'},
+  {id:'aktivitet', label:'🎉 Aktiviteter'},
+  {id:'stemning', label:'✨ Stemning'},
+  {id:'favoritter', label:'❤️ Mine favoritter'},
+  {id:'plan', label:'📋 Min bursdagsplan'}
+];
+const HERO_SVG = `<svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#14213d"/><stop offset=".55" stop-color="#2d5a48"/><stop offset="1" stop-color="#dcc7a1"/></linearGradient></defs>
+  <rect width="640" height="420" fill="url(#sky)"/>
+  <circle cx="500" cy="118" r="46" fill="#ff6b4a" opacity=".92"/>
+  <path d="M0 262 L120 152 L200 232 L300 112 L420 242 L520 172 L640 262 L640 420 L0 420Z" fill="#1f3a2e" opacity=".75"/>
+  <path d="M300 112 L330 150 L312 146 L296 160 L280 142Z" fill="#fffdf8" opacity=".9"/>
+  <path d="M520 172 L545 200 L532 197 L520 206 L508 196Z" fill="#fffdf8" opacity=".8"/>
+  <path d="M0 322 L150 252 L300 302 L470 232 L640 312 L640 420 L0 420Z" fill="#0f1d17"/>
+  <line x1="150" y1="362" x2="150" y2="262" stroke="#fffdf8" stroke-width="3"/>
+  <path d="M150 264 L184 274 L150 284Z" fill="#ff6b4a"/>
+  <ellipse cx="150" cy="368" rx="78" ry="11" fill="#4f8a5b"/>
+  <circle cx="200" cy="362" r="4" fill="#fffdf8" opacity=".9"/>
+  <g transform="translate(420 338) rotate(-14)">
+    <rect x="-95" y="-10" width="190" height="20" rx="10" fill="#7fd4ff"/>
+    <rect x="-30" y="-10" width="60" height="20" fill="#ff6b4a" opacity=".85"/>
+  </g>
+</svg>`;
+
+/* ===================== hjelpere ===================== */
+const $ = s => document.querySelector(s);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { if (v === '' || v == null) return null; const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : null; };
+const score = v => { const n = num(v); return n == null ? null : Math.min(5, n); };
+const strArr = v => Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean).slice(0,20) : [];
+const lines = v => String(v || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0,20);
+const fmt = n => Number(n).toLocaleString('nb-NO') + ' kr';
+const dots = n => n == null ? '' : '●'.repeat(n) + '○'.repeat(5 - n);
+function safeUrl(s){
+  try { const u = new URL(String(s || '').trim()); return ['http:','https:'].includes(u.protocol) ? u.href : ''; }
+  catch(e){ return ''; }
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2300);
+}
+function sanitizeItem(raw){
+  if (!raw || typeof raw !== 'object' || !CATS[raw.cat]) return null;
+  const title = String(raw.title || '').trim();
+  if (!title) return null;
+  const r = raw.rating || {};
+  return {
+    id: String(raw.id || uid()),
+    cat: raw.cat,
+    title: title.slice(0,120),
+    desc: String(raw.desc || '').slice(0,1000),
+    image: safeUrl(raw.image),
+    link: safeUrl(raw.link),
+    price: num(raw.price), capacity: num(raw.capacity),
+    distance: num(raw.distance), effort: num(raw.effort),
+    rating: { minne: score(r.minne), avsl: score(r.avsl), sosialt: score(r.sosialt) },
+    pros: strArr(raw.pros), cons: strArr(raw.cons),
+    inkl: String(raw.inkl || '').slice(0,300),
+    notat: String(raw.notat || '').slice(0,1000),
+    tags: strArr(raw.tags),
+    status: ['hjerte','kanskje','nei'].includes(raw.status) ? raw.status : '',
+    example: !!raw.example
+  };
+}
+
+/* ===================== eksempler (merket, ikke reelle) ===================== */
+function examples(){
+  const mk = (cat, title, desc, o) => Object.assign({
+    id: uid(), cat, title, desc, image:'', link:'', price:null, capacity:null, distance:null, effort:null,
+    rating:{minne:null, avsl:null, sosialt:null}, pros:[], cons:[], inkl:'', notat:'', tags:[], status:'', example:true
+  }, o);
+  return [
+    mk('lokaler','Eksempel: Hytte med utsikt','Et eksempel på et stille sted med plass til vennegjengen. Tallene er bare påfunn for å vise hvordan siden virker.',
+      {price:1200, capacity:10, distance:120, effort:90, rating:{minne:5,avsl:5,sosialt:4}, pros:['Stille og rolig','Plass til alle'], cons:['Lang kjøretur'], inkl:'Eksempel: ved og parkering', tags:['🏡 Mest avslappet']}),
+    mk('lokaler','Eksempel: Rom i byen','Et eksempel på et lite festrom sentralt. Erstatt med ekte forslag.',
+      {price:350, capacity:25, distance:5, effort:40, rating:{minne:3,avsl:2,sosialt:5}, pros:['Lett å komme til'], cons:['Mindre privat']}),
+    mk('mat','Eksempel: Tapas til gjengen','Et eksempel på en delemiddag. Ingen reelle priser her.',
+      {price:450, capacity:12, distance:8, effort:15, rating:{minne:4,avsl:4,sosialt:5}, pros:['Mye å smake på'], cons:['Kan bli dyrt']}),
+    mk('mat','Eksempel: Grill hjemme','Et eksempel på en hjemmelaget grillfest.',
+      {price:250, capacity:15, distance:0, effort:120, rating:{minne:4,avsl:4,sosialt:4}, pros:['Billig','Ingen reisetid'], cons:['Mye jobb i forkant']}),
+    mk('aktivitet','Eksempel: Golfrunde','Et eksempel på en runde golf for to-fire personer.',
+      {price:600, capacity:4, distance:20, effort:30, rating:{minne:4,avsl:3,sosialt:3}, pros:['Passer interessene'], cons:['Få plasser']}),
+    mk('aktivitet','Eksempel: Quiz-kveld','Et eksempel på et lite innslag med quiz og premier.',
+      {price:150, capacity:20, distance:0, effort:60, rating:{minne:4,avsl:2,sosialt:5}, pros:['Morsomt for alle'], cons:['Krever ordstyrer']}),
+    mk('stemning','Eksempel: Fjell og après-ski','Et tema med snøfnugg, lys og litt musikk. Rene ideer, ikke et ferdig opplegg.',
+      {effort:45, rating:{minne:5,avsl:4,sosialt:3}, pros:['Enkelt å sette opp'], inkl:'', tags:['🎉 Best for stor fest']})
+  ];
+}
+
+/* ===================== tilstand ===================== */
+function defaults(){
+  return { mode:'bursdag', items:examples(), picks:{}, guests:'', greeting:'', priority:'billigst' };
+}
+function load(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ s = null; }
+  if (!s || !Array.isArray(s.items)) s = defaults();
+  const d = defaults();
+  return Object.assign(d, {
+    mode: s.mode === 'planlegger' ? 'planlegger' : 'bursdag',
+    items: s.items.map(sanitizeItem).filter(Boolean),
+    picks: (s.picks && typeof s.picks === 'object') ? s.picks : {},
+    guests: s.guests ?? '',
+    greeting: String(s.greeting || ''),
+    priority: PRIOS.some(p => p.id === s.priority) ? s.priority : 'billigst',
+    view: 'hjem',
+    filters: { sort:'standard', maxPrice:'', minGuests:'', visNei:false },
+    compare: []
+  });
+}
+let state = load();
+let editId = null;
+let surprise = {};
+
+function save(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      mode: state.mode, items: state.items, picks: state.picks,
+      guests: state.guests, greeting: state.greeting, priority: state.priority
+    }));
+  } catch(e){}
+}
+const isPlanner = () => state.mode === 'planlegger';
+const byId = id => state.items.find(i => i.id === id);
+function cleanup(){
+  for (const c of CAT_KEYS) if (state.picks[c] && !byId(state.picks[c])) delete state.picks[c];
+  state.compare = state.compare.filter(id => byId(id));
+}
+const pickedItem = c => state.picks[c] ? byId(state.picks[c]) : null;
+const progress = () => CAT_KEYS.filter(c => pickedItem(c)).length;
+
+function budget(){
+  let perPerson = 0, missing = [], chosen = 0;
+  for (const c of CAT_KEYS){
+    const it = pickedItem(c); if (!it) continue;
+    chosen++;
+    if (it.price == null) missing.push(CATS[c].label); else perPerson += it.price;
+  }
+  return { perPerson, missing, chosen, guests: num(state.guests) };
+}
+function budgetHTML(b){
+  if (!b.chosen) return '<p class="muted">Velg alternativer for å få et estimat.</p>';
+  if (b.guests == null) return '<p class="muted">Skriv inn antall personer for å få et samlet estimat.</p>';
+  const total = b.perPerson * b.guests;
+  const warn = b.missing.length ? `<p class="small" style="color:#a2412b">Ufullstendig: mangler pris for ${esc(b.missing.join(', '))}.</p>` : '';
+  return `<p class="total">Estimert totalt: <strong>${fmt(total)}</strong></p>
+          <p class="small muted">${fmt(b.perPerson)} pr. person × ${b.guests} personer</p>${warn}`;
+}
+
+/* ===================== automatiske merkelapper ===================== */
+function autoLabels(){
+  const out = {};
+  const metrics = [['price','💰 Mest økonomisk'],['distance','📍 Nærmest hjemme'],['effort','⏱️ Minst jobb']];
+  for (const cat of CAT_KEYS){
+    const list = state.items.filter(i => i.cat === cat && i.status !== 'nei');
+    for (const [k, label] of metrics){
+      const vals = list.filter(i => i[k] != null);
+      if (vals.length < 2) continue;           // trenger minst to å sammenligne
+      const min = Math.min(...vals.map(i => i[k])), max = Math.max(...vals.map(i => i[k]));
+      if (min === max) continue;               // alle like: ingen vinner
+      vals.filter(i => i[k] === min).forEach(i => (out[i.id] ??= []).push(label));
+    }
+  }
+  return out;
+}
+
+/* ===================== visning ===================== */
+function visibleItems(cat){
+  const f = state.filters;
+  let list = state.items.filter(i => i.cat === cat);
+  if (!f.visNei) list = list.filter(i => i.status !== 'nei');
+  const mp = num(f.maxPrice); if (mp != null) list = list.filter(i => i.price == null || i.price <= mp);
+  const mg = num(f.minGuests); if (mg != null) list = list.filter(i => i.capacity == null || i.capacity >= mg);
+  const sortBy = (key, dir) => (a, b) => {
+    const x = a[key], y = b[key];
+    if (x == null && y == null) return 0;
+    if (x == null) return 1; if (y == null) return -1;
+    return dir * (x - y);
+  };
+  if (f.sort === 'price') list = [...list].sort(sortBy('price', 1));
+  if (f.sort === 'distance') list = [...list].sort(sortBy('distance', 1));
+  if (f.sort === 'effort') list = [...list].sort(sortBy('effort', 1));
+  if (f.sort === 'capacity') list = [...list].sort(sortBy('capacity', -1));
+  return list;
+}
+
+function renderNav(){
+  $('#nav').innerHTML = NAV.map(n =>
+    `<button data-nav="${n.id}" ${state.view === n.id ? 'aria-current="page"' : ''}>${n.label}</button>`).join('');
+  $('#modeBtn').textContent = isPlanner() ? '✏️ Planleggermodus' : '🎁 Bursdagsmodus';
+  $('#prog').textContent = `Planlegging: ${progress()} av 4`;
+}
+
+function viewHome(){
+  const n = progress(), pct = Math.round(n / 4 * 100);
+  const counts = c => state.items.filter(i => i.cat === c && i.status !== 'nei').length;
+  return `
+  <section class="hero">
+    <div class="hero-art">${HERO_SVG}</div>
+    <div>
+      <span class="kicker">Bursdagsplan · 30 år</span>
+      <h1 style="margin-top:8px">THE BIG 3-0 <span class="emo">🎉</span></h1>
+      <p class="tagline">30 år. Din dag. Dine valg.</p>
+      <p class="intro">Du fyller 30, og det må selvfølgelig feires! Men hvordan vi gjør det, bestemmer du. Jeg har samlet noen forslag, så du slipper å planlegge alt selv. Ta en titt, velg favorittene dine, så fikser vi resten ❤️</p>
+      <div class="cta-row"><button class="cta" data-act="start">Let's plan this thing!</button></div>
+      <div class="progress" aria-label="Planlegging: ${n} av 4 kategorier">
+        <div class="bar"><span style="width:${pct}%"></span></div>
+        <small>Du har valgt ${n} av 4 kategorier</small>
+      </div>
+    </div>
+  </section>
+
+  ${state.greeting ? `<section class="greeting"><span class="kicker">💌 En liten hilsen</span><p>${esc(state.greeting)}</p></section>` : ''}
+
+  <section>
+    <h2>Utforsk</h2>
+    <div class="tiles">
+      ${CAT_KEYS.map(c => {
+        const p = pickedItem(c);
+        return `<button class="tile ${p ? 'has-pick' : ''}" data-nav="${c}">
+          <span class="ti">${CATS[c].icon}</span>
+          <strong>${CATS[c].label}</strong>
+          <small>${counts(c)} alternativ</small>
+          <small>${p ? '✓ Valgt: ' + esc(p.title) : 'Ikke valgt ennå'}</small>
+        </button>`; }).join('')}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>⚡ Quick picks</h2>
+    <p class="muted">Velg hva som er viktigst, så løfter vi frem de beste alternativene.</p>
+    <div class="chips" role="radiogroup" aria-label="Hva er viktigst?">
+      ${PRIOS.map(p => `<label class="chip"><input type="radio" name="prio" value="${p.id}" data-act="prio" ${state.priority === p.id ? 'checked' : ''}><span>${p.label}</span></label>`).join('')}
+    </div>
+    <div class="grid-mini">${quickHTML()}</div>
+  </section>
+
+  <section class="panel">
+    <div class="split">
+      <div><h2>🎲 Surprise me!</h2><p class="muted" style="margin:0">En tilfeldig kombinasjon av lokale, mat, aktivitet og stemning.</p></div>
+      <button class="btn primary" data-act="surprise">Overrask meg</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🏆 The Birthday Awards</h2>
+    <p class="muted">Beregnet fra tallene som er lagt inn. Mangler tall, blir det ingen vinner.</p>
+    <div class="awards">${awardsHTML()}</div>
+  </section>`;
+}
+
+function quickHTML(){
+  const prio = PRIOS.find(p => p.id === state.priority);
+  const pool = state.items.filter(i => i.status !== 'nei');
+  const score = i => {
+    switch (prio.id){
+      case 'billigst': return i.price == null ? null : -i.price;
+      case 'styr': return i.effort == null ? null : -i.effort;
+      case 'sosialt': return i.rating.sosialt;
+      case 'avslappet': return i.rating.avsl;
+      default: return i.rating.minne;
+    }
+  };
+  const metric = i => {
+    switch (prio.id){
+      case 'billigst': return i.price == null ? '' : fmt(i.price) + ' pr. pers';
+      case 'styr': return i.effort == null ? '' : i.effort + ' min å ordne';
+      case 'sosialt': return i.rating.sosialt == null ? '' : 'Sosialt ' + i.rating.sosialt + '/5';
+      case 'avslappet': return i.rating.avsl == null ? '' : 'Avslappet ' + i.rating.avsl + '/5';
+      default: return i.rating.minne == null ? '' : 'Minneverdig ' + i.rating.minne + '/5';
+    }
+  };
+  const ranked = pool.map(i => ({i, s: score(i)})).filter(x => x.s != null)
+    .sort((a,b) => b.s - a.s).slice(0,3);
+  if (!ranked.length) return `<p class="muted">Legg inn ${esc(prio.needs)} for å se hvilke som kommer øverst.</p>`;
+  return ranked.map((x,k) => `
+    <article class="mini">
+      <span class="rank">#${k+1}</span>
+      <div>
+        <span class="badge gold">${esc(prio.label)}</span>
+        <h4>${esc(x.i.title)}</h4>
+        <small class="muted">${CATS[x.i.cat].icon} ${CATS[x.i.cat].label}${metric(x.i) ? ' · ' + esc(metric(x.i)) : ''}</small>
+      </div>
+    </article>`).join('');
+}
+
+function awardsHTML(){
+  const pool = state.items.filter(i => i.status !== 'nei');
+  const pick = (arr, fn) => {
+    let best = null, bv = -Infinity;
+    arr.forEach(i => { const v = fn(i); if (v != null && v > bv){ bv = v; best = i; } });
+    return best;
+  };
+  const list = [
+    ['🏷️ Best value', 'Lavest pris per person', pick(pool, i => i.price == null ? null : -i.price)],
+    ['⚡ Easiest choice', 'Minst tid å ordne', pick(pool, i => i.effort == null ? null : -i.effort)],
+    ['🎈 Most fun', 'Høyest minneverdig-score', pick(pool, i => i.rating.minne)],
+    ['💎 Hidden gem', 'Høy score, men ikke favoritt ennå', pick(pool, i =>
+        (i.rating.minne != null && i.rating.avsl != null && i.status !== 'hjerte') ? i.rating.minne + i.rating.avsl : null)]
+  ];
+  return list.map(([t, d, w]) => `
+    <article class="award">
+      <h4>${t}</h4>
+      <small class="muted">${d}</small>
+      ${w ? `<p class="win">${esc(w.title)}</p><small class="muted">${CATS[w.cat].icon} ${CATS[w.cat].label}</small>`
+          : '<p class="muted" style="margin:8px 0 0">Mangler tall ennå</p>'}
+    </article>`).join('');
+}
+
+function viewCat(c){
+  const f = state.filters, labels = autoLabels(), meta = CATS[c];
+  const list = visibleItems(c);
+  const hasEx = state.items.some(i => i.cat === c && i.example);
+  const nCmp = state.compare.length;
+  const hasAny = state.items.some(i => i.cat === c);
+  const opt = (v, t) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${t}</option>`;
+  return `
+  <div class="cat-head"><span class="ci">${meta.icon}</span><div><h1>${meta.label}</h1><p class="muted" style="margin:6px 0 0">${meta.hint}</p></div></div>
+  ${hasEx ? `<div class="notice">${isPlanner() ? 'Eksempelforslagene er bare for å vise hvordan siden virker. Bytt dem ut eller fjern dem.' : 'Tallene under eksempel-merkene er ikke reelle.'}</div>` : ''}
+  <div class="toolbar">
+    <label>Sorter<select data-filter="sort">${opt('standard','Standard')}${opt('price','Pris: lavest først')}${opt('distance','Avstand: nærmest først')}${opt('capacity','Plass: flest først')}${opt('effort','Minst å ordne først')}</select></label>
+    <label>Maks pris pr. person<input type="number" min="0" data-filter="maxPrice" value="${esc(f.maxPrice)}" placeholder="kr"></label>
+    <label>Min. antall personer<input type="number" min="1" data-filter="minGuests" value="${esc(f.minGuests)}" placeholder="antall"></label>
+    <label class="chk"><input type="checkbox" data-filter="visNei" ${f.visNei ? 'checked' : ''}> Vis «Ikke aktuelt»</label>
+  </div>
+  <div class="toolbar-row">
+    ${nCmp >= 2
+      ? `<button class="btn primary" data-act="compare-open">Sammenlign (${nCmp})</button>`
+      : `<span class="muted small">Kryss av to eller tre alternativer for å sammenligne dem.</span>`}
+    <button class="btn primary planner-only" data-act="new" data-cat="${c}">＋ Nytt alternativ</button>
+  </div>
+  <div class="grid">
+    ${list.length ? list.map(i => card(i, labels)).join('')
+      : hasAny ? `<div class="empty"><span class="ei">🔍</span><h3>Ingen treff</h3><p>Ingen alternativer passer med filtrene dine ennå. Prøv å justere maks pris eller antall personer.</p></div>`
+      : emptyCat(c)}
+  </div>`;
+}
+function emptyCat(c){
+  return `<div class="empty">
+    <span class="ei">${CATS[c].icon}</span>
+    <h3>Ingen alternativer her ennå</h3>
+    <p class="planner-only">Legg inn et forslag med lenke, pris og detaljer. Tre til fem gode valg er ofte nok.</p>
+    <p class="muted" style="display:none" data-x></p>
+    <button class="btn primary planner-only" data-act="new" data-cat="${c}">＋ Nytt alternativ</button>
+    <p class="not-planner-text">Snart kommer det flere forslag. Sjekk tilbake senere.</p>
+  </div>`;
+}
+
+function card(i, labels){
+  const meta = CATS[i.cat];
+  const isPick = state.picks[i.cat] === i.id;
+  const inCmp = state.compare.includes(i.id);
+  const cmpDisabled = !inCmp && state.compare.length >= 3;
+  const lbl = labels[i.id] || [];
+  const img = i.image
+    ? `<img src="${esc(i.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    : `<div class="ph ph-${i.cat}" aria-hidden="true">${meta.icon}</div>`;
+  const facts = [
+    ['Pris pr. person', i.price == null ? 'Mangler' : fmt(i.price)],
+    ['Plass', i.capacity == null ? 'Mangler' : i.capacity + ' pers'],
+    ['Avstand', i.distance == null ? 'Mangler' : i.distance + ' km'],
+    ['Å ordne', i.effort == null ? 'Mangler' : i.effort + ' min']
+  ];
+  const r = i.rating;
+  const ratings = [['Minneverdig', r.minne], ['Avslappet', r.avsl], ['Sosialt', r.sosialt]].filter(x => x[1] != null);
+  const sbtn = (val, ic, title) =>
+    `<button class="ic ${val} ${i.status === val ? 'on' : ''}" data-act="status" data-id="${i.id}" data-val="${val}" aria-pressed="${i.status === val}" title="${title}" aria-label="${title}">${ic}</button>`;
+  const pcol = (title, arr) => arr.length ? `<div><h5>${title}</h5><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  const badges = [...lbl.map(esc), ...i.tags.map(esc)].map(t => `<span class="badge ${t.includes('Mest økonomisk') || t.includes('Nærmest') || t.includes('Minst jobb') ? 'gold' : ''}">${t}</span>`).join('');
+  return `
+  <article class="card ${i.status === 'nei' ? 'dim' : ''} ${i.example ? 'example' : ''} ${isPick ? 'picked' : ''}">
+    <div class="media">${img}</div>
+    <div class="body">
+      <div class="badges">
+        <span class="badge">${meta.icon} ${meta.label}</span>
+        ${badges}
+        ${i.example ? '<span class="badge ex">Eksempel</span>' : ''}
+      </div>
+      <h3>${esc(i.title)}</h3>
+      ${i.desc ? `<p class="desc">${esc(i.desc)}</p>` : ''}
+      <div class="facts">${facts.map(([k,v]) => `<div class="fact"><small>${k}</small><b>${esc(v)}</b></div>`).join('')}</div>
+      ${ratings.length ? `<div class="ratings">${ratings.map(([k,v]) => `<div><span>${k}</span><span class="dots">${dots(v)}</span></div>`).join('')}</div>` : ''}
+      ${i.inkl ? `<p class="small"><strong>Inkludert:</strong> ${esc(i.inkl)}</p>` : ''}
+      ${(i.pros.length || i.cons.length) ? `<div class="pc">${pcol('Fordeler', i.pros)}${pcol('Ulemper', i.cons)}</div>` : ''}
+      ${i.notat ? `<p class="small muted">${esc(i.notat)}</p>` : ''}
+      ${safeUrl(i.link) ? `<a class="link" href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener noreferrer">Se nettsiden ↗</a>` : ''}
+    </div>
+    <div class="card-foot">
+      <div class="status-row">
+        <div class="left">${sbtn('hjerte','❤️','Min favoritt')}${sbtn('kanskje','🤔','Kanskje')}${sbtn('nei','✖','Ikke aktuelt')}</div>
+        <button class="pick ${isPick ? 'on' : ''}" data-act="pick" data-id="${i.id}">${isPick ? '✓ Valgt til planen' : 'Velg til planen'}</button>
+      </div>
+      <div class="status-row">
+        <label class="cmp"><input type="checkbox" data-act="cmp" data-id="${i.id}" ${inCmp ? 'checked' : ''} ${cmpDisabled ? 'disabled' : ''}> Sammenlign</label>
+        <div class="admin planner-only">
+          <button data-act="edit" data-id="${i.id}">Rediger</button>
+          <button class="danger" data-act="delete" data-id="${i.id}">Slett</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function viewFav(){
+  const labels = autoLabels();
+  const hearts = state.items.filter(i => i.status === 'hjerte');
+  const maybes = state.items.filter(i => i.status === 'kanskje');
+  const grid = (arr, empty) => `<div class="grid">${arr.length ? arr.map(i => card(i, labels)).join('') : `<p class="muted">${empty}</p>`}</div>`;
+  return `
+  <div class="cat-head"><span class="ci">❤️</span><div><h1>Mine favoritter</h1><p class="muted" style="margin:6px 0 0">Alt du har gitt ❤️ eller 🤔 samles her. Endre mening når som helst.</p></div></div>
+  <h2 class="sub">❤️ Favoritter (${hearts.length})</h2>
+  ${grid(hearts, 'Ingen favoritter ennå. Trykk ❤️ på et forslag du liker.')}
+  <h2 class="sub">🤔 Kanskje (${maybes.length})</h2>
+  ${grid(maybes, 'Ingen «kanskje»-forslag ennå.')}`;
+}
+
+function viewPlan(){
+  const b = budget();
+  const slots = CAT_KEYS.map(c => {
+    const it = pickedItem(c);
+    return `<article class="slot ${it ? 'filled' : ''}">
+      <div class="slot-top"><span class="ci sm">${CATS[c].icon}</span><span class="kicker">${CATS[c].label}</span></div>
+      ${it
+        ? `<h3>${esc(it.title)}</h3>
+           <p class="small muted" style="margin:0">${it.price == null ? 'Pris ikke registrert' : fmt(it.price) + ' pr. person'}</p>
+           <div class="slot-actions"><button class="btn small" data-nav="${c}">Endre</button><button class="btn ghost small" data-act="unpick" data-cat="${c}">Fjern</button></div>`
+        : `<h3 class="muted">Ikke valgt ennå</h3>
+           <div class="slot-actions"><button class="btn small" data-nav="${c}">Velg</button></div>`}
+    </article>`;
+  }).join('');
+  return `
+  <div class="cat-head"><span class="ci">📋</span><div><h1>Slik ser 30-årsdagen din ut akkurat nå!</h1><p class="muted" style="margin:6px 0 0">${progress()} av 4 valgt. Du kan endre alt når som helst.</p></div></div>
+  <div class="slots">${slots}</div>
+  <section class="panel budget">
+    <label>Antall personer (inkl. deg)<input type="number" min="1" step="1" data-field="guests" value="${esc(state.guests)}"></label>
+    <div style="margin-top:10px">${budgetHTML(b)}</div>
+  </section>
+  <section class="panel">
+    <h2>💌 Personlig hilsen</h2>
+    ${isPlanner()
+      ? `<textarea data-field="greeting" rows="4" placeholder="Skriv en hilsen til ham…">${esc(state.greeting)}</textarea>
+         <p class="small muted" style="margin:6px 0 0">Vises på startsiden. Lagres på denne enheten.</p>`
+      : (state.greeting ? `<p class="greet">${esc(state.greeting)}</p>` : '<p class="muted">Ingen hilsen ennå.</p>')}
+  </section>
+  <div class="toolbar-row"><button class="btn primary" data-act="print">🖨️ Skriv ut sammendrag</button></div>`;
+}
+
+function render(){
+  cleanup();
+  document.body.classList.toggle('planner', isPlanner());
+  renderNav();
+  const v = state.view;
+  let html = '';
+  if (v === 'hjem') html = viewHome();
+  else if (CATS[v]) html = viewCat(v);
+  else if (v === 'favoritter') html = viewFav();
+  else if (v === 'plan') html = viewPlan();
+  $('#main').innerHTML = html;
+  save();
+}
+function go(view){
+  state.view = view;
+  window.scrollTo({top:0, behavior:'smooth'});
+  render();
+}
+
+/* ===================== redigering ===================== */
+function fillCatSelect(){
+  $('#ed-cat').innerHTML = CAT_KEYS.map(c => `<option value="${c}">${CATS[c].icon} ${CATS[c].label}</option>`).join('');
+  $('#tagBox').innerHTML = TAGS.map(t => `<label class="tagchk"><input type="checkbox" name="tag" value="${esc(t)}"> ${esc(t)}</label>`).join('');
+}
+function showBack(id){ document.querySelectorAll('.modal-back').forEach(m => m.hidden = m.id !== id); }
+function hideAll(){ document.querySelectorAll('.modal-back').forEach(m => m.hidden = true); }
+
+function openEditor(id, cat){
+  const f = $('#editor'); f.reset(); editId = id || null;
+  const it = id ? byId(id) : null;
+  $('#ed-title').textContent = it ? 'Rediger alternativ' : 'Nytt alternativ';
+  const set = (n, v) => { f.elements[n].value = v == null ? '' : v; };
+  f.elements.cat.value = it ? it.cat : (cat || 'lokaler');
+  if (it){
+    set('title', it.title); set('desc', it.desc); set('image', it.image); set('link', it.link);
+    set('price', it.price); set('capacity', it.capacity); set('distance', it.distance); set('effort', it.effort);
+    set('minne', it.rating.minne); set('avsl', it.rating.avsl); set('sosialt', it.rating.sosialt);
+    set('pros', it.pros.join('\n')); set('cons', it.cons.join('\n')); set('inkl', it.inkl); set('notat', it.notat);
+    set('custom', it.tags.filter(t => !TAGS.includes(t)).join(', '));
+  }
+  f.querySelectorAll('input[name=tag]').forEach(c => { c.checked = !!it && it.tags.includes(c.value); });
+  showBack('editor-back');
+  setTimeout(() => f.elements.title.focus(), 30);
+}
+
+$('#editor').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.currentTarget, fd = new FormData(f);
+  const title = String(fd.get('title') || '').trim();
+  if (!title){ toast('Gi forslaget et navn først.'); return; }
+  const image = String(fd.get('image') || '').trim();
+  const link = String(fd.get('link') || '').trim();
+  if ((image && !safeUrl(image)) || (link && !safeUrl(link))){
+    toast('Bilde- og lenkeadresser må starte med https://'); return;
+  }
+  const old = editId ? byId(editId) : null;
+  const tags = [...f.querySelectorAll('input[name=tag]:checked')].map(x => x.value)
+    .concat(String(fd.get('custom') || '').split(',').map(s => s.trim()).filter(Boolean)).slice(0,20);
+  const item = sanitizeItem({
+    id: editId || uid(), cat: fd.get('cat'), title,
+    desc: fd.get('desc'), image, link,
+    price: fd.get('price'), capacity: fd.get('capacity'), distance: fd.get('distance'), effort: fd.get('effort'),
+    rating: { minne: fd.get('minne'), avsl: fd.get('avsl'), sosialt: fd.get('sosialt') },
+    pros: lines(fd.get('pros')), cons: lines(fd.get('cons')),
+    inkl: fd.get('inkl'), notat: fd.get('notat'), tags,
+    status: old ? old.status : '', example: false
+  });
+  if (!item){ toast('Noe gikk galt – prøv igjen.'); return; }
+  if (old) state.items = state.items.map(i => i.id === old.id ? item : i);
+  else state.items.unshift(item);
+  hideAll();
+  go(CATS[item.cat] ? item.cat : state.view);
+  toast(old ? 'Alternativet er oppdatert.' : 'Alternativet er lagt til.');
+});
+
+function deleteItem(id){
+  const it = byId(id); if (!it) return;
+  if (!confirm(`Slette «${it.title}»?`)) return;
+  state.items = state.items.filter(i => i.id !== id);
+  cleanup(); render(); toast('Alternativet er slettet.');
+}
+
+/* ===================== sammenligning / overraskelse ===================== */
+function toggleCmp(id, on){
+  if (on){
+    if (state.compare.length >= 3){ toast('Du kan sammenligne opptil tre alternativer.'); render(); return; }
+    if (!state.compare.includes(id)) state.compare.push(id);
+  } else {
+    state.compare = state.compare.filter(x => x !== id);
+  }
+  render();
+}
+function compareHTML(){
+  const items = state.compare.map(byId).filter(Boolean);
+  if (items.length < 2) return '<p>Velg minst to alternativer på startsidene for kategoriene.</p>';
+  const labels = autoLabels();
+  const row = (name, fn) => `<tr><th>${name}</th>${items.map(i => `<td>${fn(i)}</td>`).join('')}</tr>`;
+  const list = arr => arr.length ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '–';
+  return `
+    <div class="mhead"><h2>Sammenligning</h2><button type="button" class="x" data-act="close" aria-label="Lukk">×</button></div>
+    <div class="table-wrap"><table class="cmp-table">
+      <thead><tr><th></th>${items.map(i => `<th><span class="badge">${CATS[i.cat].icon} ${CATS[i.cat].label}</span><br>${esc(i.title)}<br><button class="btn ghost small" data-act="cmp-remove" data-id="${i.id}" style="margin-top:6px">Fjern</button></th>`).join('')}</tr></thead>
+      <tbody>
+        ${row('Hva koster det?', i => i.price == null ? 'Mangler' : fmt(i.price) + ' pr. person')}
+        ${row('Hvor mye arbeid?', i => i.effort == null ? 'Mangler' : i.effort + ' min å ordne')}
+        ${row('Hvor langt unna?', i => i.distance == null ? 'Mangler' : i.distance + ' km hjemmefra')}
+        ${row('Hvor mange?', i => i.capacity == null ? 'Mangler' : 'Plass til ' + i.capacity)}
+        ${row('Hva er inkludert?', i => esc(i.inkl) || 'Ikke oppgitt')}
+        ${row('Fordeler', i => list(i.pros.map(p => p)))}
+        ${row('Ulemper', i => list(i.cons.map(p => p)))}
+        ${row('Merkelapper', i => [...(labels[i.id] || []), ...i.tags].map(t => `<span class="badge">${esc(t)}</span>`).join(' ') || '–')}
+      </tbody>
+    </table></div>
+    <p class="small muted">Tallene vises bare når de er registrert. Eksempeltall er ikke reelle.</p>
+    <div class="mfoot"><button class="btn ghost" data-act="close">Lukk</button></div>`;
+}
+function openCompare(){ $('#dialog-box').innerHTML = compareHTML(); showBack('dialog-back'); }
+
+function rollSurprise(){
+  surprise = {};
+  CAT_KEYS.forEach(c => {
+    const pool = state.items.filter(i => i.cat === c && i.status !== 'nei');
+    if (pool.length) surprise[c] = pool[Math.floor(Math.random() * pool.length)].id;
+  });
+  const rows = CAT_KEYS.filter(c => surprise[c]).map(c => {
+    const i = byId(surprise[c]);
+    return `<article class="mini"><span class="ci sm">${CATS[c].icon}</span><div><small class="muted">${CATS[c].label}</small><h4>${esc(i.title)}</h4>${i.price != null ? `<small class="muted">${fmt(i.price)} pr. person</small>` : ''}</div></article>`;
+  }).join('');
+  $('#dialog-box').innerHTML = `
+    <div class="mhead"><h2>🎲 Surprise me!</h2><button type="button" class="x" data-act="close" aria-label="Lukk">×</button></div>
+    <p class="muted">Ett tilfeldig forslag i hver kategori som har alternativer.</p>
+    <div class="grid-mini" style="grid-template-columns:1fr">${rows || '<p class="muted">Legg inn alternativer først.</p>'}</div>
+    <div class="mfoot">
+      <button class="btn ghost" data-act="close">Lukk</button>
+      <button class="btn" data-act="reroll" ${rows ? '' : 'disabled'}>Trill igjen</button>
+      <button class="btn primary" data-act="surprise-apply" ${rows ? '' : 'disabled'}>Bruk som min plan</button>
+    </div>`;
+  showBack('dialog-back');
+}
+
+/* ===================== import / eksport / utskrift ===================== */
+function download(name, obj){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function exportFull(){
+  download('bursdagsplan-alt.json', {
+    type:'big30-full', version:2, exportedAt:new Date().toISOString(),
+    items: state.items, picks: state.picks, guests: state.guests, greeting: state.greeting, priority: state.priority
+  });
+  toast('Sikkerhetskopi lastet ned.');
+}
+function exportValg(){
+  const statuses = {};
+  state.items.forEach(i => { if (i.status) statuses[i.id] = i.status; });
+  download('mine-valg.json', {
+    type:'big30-valg', version:2, exportedAt:new Date().toISOString(),
+    statuses, picks: state.picks, guests: state.guests, priority: state.priority
+  });
+  toast('Valgene dine er lastet ned.');
+}
+async function importFile(file){
+  if (!file) return;
+  let data;
+  try { data = JSON.parse(await file.text()); }
+  catch(e){ toast('Filen kunne ikke leses.'); return; }
+  if (data && data.type === 'big30-full' && Array.isArray(data.items)){
+    if (!confirm('Dette erstatter alle forslag og valg på denne enheten. Fortsette?')) return;
+    state.items = data.items.map(sanitizeItem).filter(Boolean);
+    state.picks = (data.picks && typeof data.picks === 'object') ? data.picks : {};
+    state.guests = data.guests ?? '';
+    state.greeting = String(data.greeting || '');
+    if (PRIOS.some(p => p.id === data.priority)) state.priority = data.priority;
+    render(); toast('Alt er importert.');
+  } else if (data && data.type === 'big30-valg' && data.statuses && typeof data.statuses === 'object'){
+    let n = 0;
+    for (const [id, st] of Object.entries(data.statuses)){
+      const it = byId(id);
+      if (it && ['hjerte','kanskje','nei'].includes(st)){ it.status = st; n++; }
+    }
+    if (data.picks && typeof data.picks === 'object') state.picks = Object.assign({}, state.picks, data.picks);
+    if (data.guests != null) state.guests = data.guests;
+    if (PRIOS.some(p => p.id === data.priority)) state.priority = data.priority;
+    render(); toast(`Valg importert (${n} alternativer oppdatert).`);
+  } else {
+    toast('Dette ser ikke ut som en fil fra denne planleggeren.');
+  }
+}
+function printPlan(){
+  const b = budget();
+  const rows = CAT_KEYS.map(c => {
+    const it = pickedItem(c);
+    return `<tr><th>${CATS[c].icon} ${CATS[c].label}</th><td>${it
+      ? `<strong>${esc(it.title)}</strong>${it.price != null ? ' · ' + fmt(it.price) + ' pr. person' : ''}${it.inkl ? `<br><small>Inkludert: ${esc(it.inkl)}</small>` : ''}${safeUrl(it.link) ? `<br><small>${esc(safeUrl(it.link))}</small>` : ''}`
+      : '<em>Ikke valgt</em>'}</td></tr>`;
+  }).join('');
+  $('#printArea').innerHTML = `
+    <h1>THE BIG 3-0 🎉</h1>
+    <p><em>30 år. Din dag. Dine valg.</em></p>
+    ${state.greeting ? `<p>${esc(state.greeting)}</p>` : ''}
+    <table>${rows}</table>
+    <div style="margin-top:14px">${budgetHTML(b)}</div>`;
+  window.print();
+}
+
+/* ===================== konfetti ===================== */
+function confetti(){
+  const colors = ['#ff6b4a','#7fd4ff','#e0b04a','#ffffff','#2d5a48','#dcc7a1'];
+  for (let k = 0; k < 70; k++){
+    const s = document.createElement('span');
+    s.className = 'confetti';
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.background = colors[k % colors.length];
+    s.style.animationDelay = (Math.random() * 0.4) + 's';
+    s.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3600);
+  }
+}
+
+/* ===================== hendelser ===================== */
+document.addEventListener('click', e => {
+  if (e.target.classList && e.target.classList.contains('modal-back')) { hideAll(); return; }
+  const nv = e.target.closest('[data-nav]');
+  if (nv){ hideAll(); go(nv.dataset.nav); return; }
+  const el = e.target.closest('[data-act]');
+  if (!el || el.tagName === 'INPUT') return;
+  const a = el.dataset.act, id = el.dataset.id, cat = el.dataset.cat;
+  switch (a){
+    case 'start': confetti(); go('lokaler'); break;
+    case 'status': {
+      const it = byId(id); if (!it) break;
+      const v = el.dataset.val;
+      it.status = it.status === v ? '' : v;
+      render(); break;
+    }
+    case 'pick': {
+      const it = byId(id); if (!it) break;
+      if (state.picks[it.cat] === id){ delete state.picks[it.cat]; toast('Fjernet fra planen.'); }
+      else { state.picks[it.cat] = id; toast('Lagt til i planen din ✓'); }
+      render(); break;
+    }
+    case 'unpick': delete state.picks[cat]; render(); break;
+    case 'edit': openEditor(id); break;
+    case 'delete': deleteItem(id); break;
+    case 'new': openEditor(null, cat); break;
+    case 'mode':
+      state.mode = isPlanner() ? 'bursdag' : 'planlegger';
+      toast(isPlanner() ? 'Planleggermodus: du kan redigere.' : 'Bursdagsmodus: en rolig visning.');
+      render(); break;
+    case 'print': printPlan(); break;
+    case 'export-full': exportFull(); break;
+    case 'export-valg': exportValg(); break;
+    case 'import': $('#file').click(); break;
+    case 'surprise': case 'reroll': rollSurprise(); break;
+    case 'surprise-apply': {
+      Object.entries(surprise).forEach(([c, iid]) => { state.picks[c] = iid; });
+      hideAll(); toast('Overraskelsen er lagt i planen din ✓'); go('plan'); break;
+    }
+    case 'compare-open': openCompare(); break;
+    case 'cmp-remove':
+      state.compare = state.compare.filter(x => x !== id);
+      if (state.compare.length < 2){ hideAll(); render(); }
+      else { openCompare(); render(); }
+      break;
+    case 'close': hideAll(); break;
+    default: break;
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'file'){ importFile(t.files[0]); t.value = ''; return; }
+  if (t.dataset.filter){
+    state.filters[t.dataset.filter] = t.type === 'checkbox' ? t.checked : t.value;
+    render(); return;
+  }
+  if (t.dataset.field === 'guests'){ state.guests = t.value; render(); return; }
+  if (t.dataset.act === 'cmp'){ toggleCmp(t.dataset.id, t.checked); return; }
+  if (t.dataset.act === 'prio'){ state.priority = t.value; render(); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset.field === 'greeting'){ state.greeting = e.target.value; save(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideAll(); });
+
+/* ===================== start ===================== */
+fillCatSelect();
+render();
+})();
+</script>
+</body>
+</html>
